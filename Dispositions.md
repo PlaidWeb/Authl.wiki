@@ -11,8 +11,8 @@ class Redirect(Disposition):
     def __init__(self, url):
         self.url = url
 
-class Authorized(Disposition):
-    """ A disposition that indicates that the user is now authorized; it is now up to the
+class Verified(Disposition):
+    """ A disposition that indicates that the user is verified; it is now up to the
     web app to add that authorization to the user session and redirect the client to the actual view
     """
     def __init__(self, identity):
