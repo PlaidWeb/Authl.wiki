@@ -62,3 +62,5 @@ If the user provides an email address (say, `user@example.com`), then the `_logi
 2. It returns a `Notification` disposition, which the app configured to contain a payload with the "Please check your email" webpage template.
 3. The user hopefully receives an email, and clicks on the URL
 4. The `_auth` endpoint checks the signature against the rest of the URL, decides that it's working, and returns a `Verified` disposition that says, "Oh, it's `user@example.com`," which sets the session data accordingly and then redirects the user back to `http://example.com/blog/12345`.
+
+Also, the login form itself has an `on_change` event handler such that when a URL has been entered into the profile URL field, it sends the URL field to `http://example.com/_api/valid_profile?url=whatever` which just returns if there's a valid handler for the URL, and maybe marks the form non-submittable if it's `False`.
