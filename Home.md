@@ -1,8 +1,7 @@
 General design document (total work in progress)
 
-Authl object can be configured to take multiple identity handlers.
+* [[Authl API]] -- how the top-level API might look
+* [[Handlers]] -- how a handler might look
+* [[Dispositions]] -- how a handler might return data back to the web app
+* [[API sample]] -- how a web app might use the API
 
-* [[Authl API]]
-* [[Handlers]]
-* [[Dispositions]]
-* [[API sample]]
