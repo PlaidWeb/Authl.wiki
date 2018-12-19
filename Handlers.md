@@ -2,10 +2,6 @@
 class Handler:
     """ base class for all external auth providers """
 
-    def service_name(self):
-        """ Returns the human-readable service name """
-        pass
-
     def handles_url(self, url):
         """ Returns True if this handler can handle this URL
         e.g. a Twitter OAuth Handler would be configured to return True if it matches r'(https?://)twitter\.com/(user/)?'
@@ -42,11 +38,17 @@ class Handler:
 
         Params: see check_client_verification
 
-        Returns: ???
+        Returns: ??? does anything even need this ???
         """
         pass
 
-    def describe_url_scheme(self):
+    @property
+    def service_name(self):
+        """ Returns the human-readable service name """
+        pass
+
+    @property
+    def url_scheme(self):
         """ Returns a URL scheme for the login UI to fill in with a placeholder.
 
         Format is a tuple, the first being an example URL with a % placeholder,

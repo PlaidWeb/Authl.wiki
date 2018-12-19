@@ -14,9 +14,13 @@ class Redirect(Disposition):
 class Verified(Disposition):
     """ A disposition that indicates that the user is verified; it is now up to the
     web app to add that authorization to the user session and redirect the client to the actual view
+
+    profile will just be a MultiDict with whatever other junk the provider includes in the profile,
+    which is probably useful for some use case
     """
-    def __init__(self, identity):
+    def __init__(self, identity, profile=None):
         self.identity = identity
+        self.profile = profile or {}
 
 class Notify(Disposition):
     """ A disposition that indicates that a notification should be sent to the user (e.g. "check your email").
@@ -24,11 +28,13 @@ class Notify(Disposition):
     For localization/generality purposes this will probably be configured in the handler by the web app,
     e.g.
 
-    Authl.add_handler(authl.EmailHandler(check_message=('templates/check_email.html'), send_email=some_function)
+    Authl.add_handler(authl.EmailHandler(cdata='templates/check_email.html', send_func=blahblahblah)
+
+    In this case send_func would be a function that takes e.g. email_address and auth_url, or something.
     """
-    def __init__(self, message, url):
+    def __init__(self, message, args):
         self.message = message
-        self.url = url
+        self.args = args
 
 
 class Error(Disposition):

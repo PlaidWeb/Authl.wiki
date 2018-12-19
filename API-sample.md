@@ -19,7 +19,11 @@ def login_page(profile_url=None, redir_to=None):
     if not handler:
         return render_template('unknown_handler.html', profile_url=profile_url)
 
-    disposition = handler.initiate_auth(profile_url, url_for(login_verified, _external=True, handler_id=id(handler), redir_to=redir_to))
+    disposition = handler.initiate_auth(profile_url,
+                                        url_for(login_verified,
+                                                _external=True,
+                                                handler_id=id(handler),
+                                                redir_to=redir_to))
     return handle_disposition(disposition)
 
 @app.route('/_auth/<str:handler_id>/<path:redir_to>')
