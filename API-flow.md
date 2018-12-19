@@ -31,7 +31,7 @@ def handle_disposition(disposition):
     if isinstance(disposition, authl.disposition.Error):
         return render_template('auth_error.html', error=disposition), disposition.code
     if isinstance(disposition, authl.disposition.Verified):
-        session.set('remote-user', disposition.profile_url)
+        session.set('remote-user', disposition.identity)
         return redirect(redir_to)
     if isinstance(disposition, authl.disposition.Notification):
         return render_template(disposition.message.get('template'), **disposition.message.args)
