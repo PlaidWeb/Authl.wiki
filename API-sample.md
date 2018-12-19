@@ -4,10 +4,10 @@ Very rough idea for how a Flask app might look:
 
 app = Flask(...)
 auth = authl.Authl(handlers=[
-    authl.OpenIDHandler(),
-    authl.TwitterHandler(oauth_key=..., ...),  # inherits from authl.OAuthHandler
-    authl.MastodonHandler(...),
-    authl.EmailHandler(check_message='check_email.html')])
+    authl.handlers.OpenIDHandler(),
+    authl.handlers.TwitterHandler(oauth_key=..., ...),  # inherits from authl.OAuthHandler
+    authl.handlers.MastodonHandler(...),
+    authl.handlers.EmailHandler(check_message='check_email.html')])
 
 @app.route('/login')
 @app.route('/login/<path:redir_to>')
