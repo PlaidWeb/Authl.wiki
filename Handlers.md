@@ -1,8 +1,6 @@
 ```python
 class Handler:
-    def __str__(self):
-        """ Returns a unique identifier for registering this handler with the Authl instance """
-        return id(self)
+    """ base class for all external auth providers """
 
     def handles_url(self, url):
         """ Returns True if this handler can handle this URL
