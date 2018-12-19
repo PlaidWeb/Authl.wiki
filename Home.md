@@ -4,4 +4,4 @@ Authl object can be configured to take multiple identity handlers.
 
 * [[Handlers]]
 * [[Dispositions]]
-* [[API flow]]
+* [[API sample]]
