@@ -13,7 +13,7 @@ auth = authl.Authl(handlers=[
 @app.route('/_login/<path:redir_to>')
 def login_page(profile_url=None, redir_to=None):
     if not profile_url:
-        return render_template('login_form.html', redir=redir_to)
+        return render_template('login_form.html', redir=redir_to, handlers=authl.handlers)
 
     handler = auth.get_handler_for_url(profile_url)
     if not handler:
