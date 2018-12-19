@@ -24,10 +24,11 @@ class Notify(Disposition):
     For localization/generality purposes this will probably be configured in the handler by the web app,
     e.g.
 
-    Authl.add_handler(authl.EmailHandler(message=('templates/check_email.html'))
+    Authl.add_handler(authl.EmailHandler(check_message=('templates/check_email.html'), send_email=some_function)
     """
-    def __init__(self, message):
+    def __init__(self, message, url):
         self.message = message
+        self.url = url
 
 
 class Error(Disposition):
