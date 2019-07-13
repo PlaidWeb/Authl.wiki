@@ -4,7 +4,7 @@ This package provides a handler called `EmailAddress` which allows users to auth
 
 ## Simple configuration
 
-```
+```python
 def from_config(config, secret_key):
     """ Generate an EmailAddress handler from the provided configuration dictionary.
 
